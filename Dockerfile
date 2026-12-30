@@ -1,6 +1,2 @@
-FROM node:20-alpine
-WORKDIR /app
-COPY src/ ./src/
-USER node
-EXPOSE 3000
-CMD ["node", "src/app.js"]
+FROM scratch
+COPY src/ /src/
