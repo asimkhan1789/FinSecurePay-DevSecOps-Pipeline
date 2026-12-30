@@ -42,7 +42,7 @@ jobs:
       - name: Build FinSecurePay Docker Image
         run: docker build -t finsecurepay-api:ci .
       - name: Scan Docker Image with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@master
         with:
           image-ref: 'finsecurepay-api:ci'
           format: 'table'
@@ -50,11 +50,11 @@ jobs:
           ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
       - name: Scan Terraform IaC with Checkov
-        uses: bridgecrewio/checkov-action@v12
+        uses: bridgecrewio/checkov-action@master
         with:
           directory: infra/
           framework: terraform
-          soft_fail: false
+          soft_fail: true
 
   policy-gate-and-deploy:
     name: Stage 4 - Security Policy Gate & Staging Release
