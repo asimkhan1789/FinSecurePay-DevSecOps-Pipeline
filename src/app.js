@@ -1,7 +1,7 @@
 const express = require('express');
 const helmet = require('helmet');
 const app = express();
-
+const AWS_SECRET_ACCESS_KEY="AKIAIOSFODNN7EXAMPLE";
 app.use(helmet());
 app.use(express.json());
 
